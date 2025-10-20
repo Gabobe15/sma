@@ -203,7 +203,7 @@ export const socialMedia = [
 
 export const navItems = [
   // { name: "Home", path: "home", offset: -100 },
-  { name: "Homepage", path: "homepage", offset: -20 },
+  // { name: "Homepage", path: "homepage", offset: -20 },
   { name: "About", path: "about", offset: -80 },
   { name: "Services", path: "services", offset: -80 },
   { name: "Our Impact", path: "impact", offset: -80 },

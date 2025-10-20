@@ -19,24 +19,69 @@ import MenuIcon from "@mui/icons-material/Menu";
 import { Link as ScrollLink } from "react-scroll";
 import { navItems } from "../data";
 
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
 
   const drawer = (
-    <Box onClick={handleDrawerToggle} sx={{ width: 250 }}>
+    <Box onClick={handleDrawerToggle} sx={{ width: "100%" }}>
+      {" "}
+      {/* Changed from 250 to 100% */}
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, p: 2 }}>
-        <Typography variant="body2" sx={{ cursor: "pointer" }}>
-          <ScrollLink to="homepage"> SMA</ScrollLink>
-        </Typography>
+        <ScrollLink
+          to="homepage"
+          smooth={true}
+          duration={500}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            textDecoration: "none",
+            color: "inherit",
+          }}
+        >
+          <CardMedia
+            component="img"
+            image="./sma.png"
+            alt="SMA Logo"
+            sx={{
+              height: "40px",
+              width: "auto", // Changed from 100% to auto
+              objectFit: "contain",
+            }}
+          />
+        </ScrollLink>
+        <ScrollLink
+          to="homepage"
+          smooth={true}
+          duration={500}
+          style={{
+            textDecoration: "none",
+            color: "inherit",
+          }}
+        >
+          <Typography
+            variant="h6" // Changed from body2 to h6 for consistency
+            sx={{
+              cursor: "pointer",
+              color: theme.palette.text.primary,
+              fontWeight: 600,
+              ml: 1,
+            }}
+          >
+            Somali Medical Association
+          </Typography>
+        </ScrollLink>
       </Box>
-      <Divider sx={{ width: "100vw" }} />
-      <List>
+      <Divider sx={{ width: "100%" }} />
+      <List sx={{ width: "100%", p: 0 }}>
+        {" "}
+        {/* Added full width and removed padding */}
         {navItems.map((item) => (
           <ScrollLink
             key={item.name}
@@ -48,10 +93,29 @@ export default function Navbar() {
               color: theme.palette.text.primary,
               textDecoration: "none",
               display: "block",
+              width: "100%", // Ensure full width
             }}
           >
-            <ListItem button>
-              <ListItemText primary={item.name} />
+            <ListItem
+              button
+              sx={{
+                width: "100%",
+                justifyContent: "center", // Center the text
+                "&:hover": {
+                  backgroundColor: theme.palette.action.hover, // Better hover feedback
+                },
+              }}
+            >
+              <ListItemText
+                primary={item.name}
+                sx={{
+                  textAlign: "left",
+                  pr: 2,
+                  "& .MuiListItemText-primary": {
+                    fontWeight: 500,
+                  },
+                }}
+              />
             </ListItem>
           </ScrollLink>
         ))}
@@ -71,74 +135,107 @@ export default function Navbar() {
           mb: 2,
         }}
       >
-        <Toolbar>
+        <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
-              textAlign: "center",
-              flexGrow: 1,
-              gap: 1,
+              gap: 2,
             }}
           >
-            <Typography
-              variant="h6"
-              component="div"
-              sx={{
-                cursor: "pointer",
-                fontWeight: 700,
-                letterSpacing: ".1rem",
+            <ScrollLink
+              to="homepage"
+              smooth={true}
+              duration={500}
+              style={{
+                display: "flex",
+                alignItems: "center",
                 textDecoration: "none",
-                color: "#002ab3ff",
-                display: { xs: "block", sm: "none", md: "block" },
+                color: "inherit",
               }}
             >
-              {/* Mobile view  */}
-              <ScrollLink to="home"> Somali Medical Association </ScrollLink>
-            </Typography>
+              <CardMedia
+                component="img"
+                image="./sma.png"
+                alt="SMA Logo"
+                sx={{
+                  height: "40px",
+                  width: "auto",
+                  objectFit: "contain",
+                  cursor: "pointer",
+                }}
+              />
+            </ScrollLink>
+
+            <ScrollLink
+              to="homepage"
+              smooth={true}
+              duration={500}
+              style={{
+                textDecoration: "none",
+                color: "inherit",
+              }}
+            >
+              <Typography
+                variant="h6"
+                component="div"
+                sx={{
+                  cursor: "pointer",
+                  fontWeight: 700,
+                  letterSpacing: ".1rem",
+                  textDecoration: "none",
+                  color: "#002ab3ff",
+                  display: { xs: "none", sm: "block" },
+                }}
+              >
+                Somali Medical Association
+              </Typography>
+            </ScrollLink>
           </Box>
 
-          {!isMobile && (
-            <Box sx={{ display: "flex" }}>
-              {navItems.map((item) => (
-                <ScrollLink
-                  key={item.name}
-                  to={item.path}
-                  smooth={true}
-                  duration={500}
-                  offset={item.offset}
-                  style={{
-                    margin: "0 8px",
-                    cursor: "pointer",
-                    textDecoration: "none",
-                  }}
-                >
-                  <Button
-                    sx={{
-                      color: "inherit",
-                      "&.hover": {
-                        background: "none",
-                      },
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            {!isMobile && (
+              <Box sx={{ display: "flex" }}>
+                {navItems.map((item) => (
+                  <ScrollLink
+                    key={item.name}
+                    to={item.path}
+                    smooth={true}
+                    duration={500}
+                    offset={item.offset}
+                    style={{
+                      margin: "0 8px",
+                      cursor: "pointer",
+                      textDecoration: "none",
                     }}
                   >
-                    {item.name}
-                  </Button>
-                </ScrollLink>
-              ))}
-            </Box>
-          )}
+                    <Button
+                      sx={{
+                        color: "inherit",
+                        "&:hover": {
+                          background: "none",
+                          color: theme.palette.primary.main,
+                        },
+                      }}
+                    >
+                      {item.name}
+                    </Button>
+                  </ScrollLink>
+                ))}
+              </Box>
+            )}
 
-          {isMobile && (
-            <IconButton
-              color="inherit"
-              aria-label="open drawer"
-              edge="end"
-              onClick={handleDrawerToggle}
-              sx={{ ml: 2 }}
-            >
-              <MenuIcon />
-            </IconButton>
-          )}
+            {isMobile && (
+              <IconButton
+                color="inherit"
+                aria-label="open drawer"
+                edge="end"
+                onClick={handleDrawerToggle}
+              >
+                <MenuIcon />
+              </IconButton>
+            )}
+          </Box>
         </Toolbar>
       </AppBar>
 
@@ -151,7 +248,8 @@ export default function Navbar() {
         }}
         sx={{
           "& .MuiDrawer-paper": {
-            width: "auto",
+            width: "100%",
+            maxWidth: "100%",
           },
         }}
       >

@@ -14,6 +14,7 @@ import {
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import { stats } from "../data";
 import React from "react";
+import { Link } from "react-scroll";
 console.log(stats);
 
 export default function Homepage() {
@@ -41,11 +42,22 @@ export default function Homepage() {
           future.
         </Typography>
         <Box sx={{ gap: 2, my: 2, borderRadius: 2, p: 2, fontSize: "1rem" }}>
+          <Link to="impact" smooth={true} duration={600} offset={-70}>
+            <Button variant="contained">Get Involved</Button>
+          </Link>
+          <Link to="about" smooth={true} duration={600} offset={-70}>
+            <Button variant="outlined" sx={{ ml: 2 }}>
+              Learn More
+            </Button>
+          </Link>
+        </Box>
+        {/* <Box sx={{ gap: 2, my: 2, borderRadius: 2, p: 2, fontSize: "1rem" }}>
           <Button variant="contained">Get Involved</Button>
+          
           <Button variant="outlined" sx={{ ml: 2 }}>
             Learn More
           </Button>
-        </Box>
+        </Box> */}
         <Box sx={{ display: "flex", columnGap: 5, p: 2 }}>
           {stats.map(({ title, body }, index) => (
             <React.Fragment key={index} sx={{ display: "flex" }}>
